@@ -1,0 +1,305 @@
+=====================================================================
+         AGROINTEL MOBILE APP - FULL FEATURES LIST
+         Built with React Native (Expo) | Supabase Backend
+=====================================================================
+
+----------------------------------------------------------------------
+1. AUTHENTICATION
+----------------------------------------------------------------------
+- User Sign Up (Email / Password via Supabase)
+- User Login with session persistence
+- Auto sign-in on app launch (loading splash screen with logo)
+- Sign Out button accessible from Dashboard header
+- Auth-gated navigation: unauthenticated users see Login/Signup,
+  authenticated users go straight to the main app
+
+----------------------------------------------------------------------
+2. DASHBOARD (Home Screen)
+----------------------------------------------------------------------
+- Time-based greeting ("Good Morning / Afternoon / Evening, <Name>")
+- Stats Overview Grid (4 cards):
+    * Total Scans
+    * Healthy Scans Count
+    * Diseased Scans Count
+    * Disease Detection Rate (%)
+- Quick Actions Section (4 shortcuts):
+    * New Scan         → opens Disease Scanner
+    * Agri Chat        → opens AI Chatbot
+    * Farm Plots       → opens Farm Plot Manager
+    * Shed Stocks      → opens Inventory Manager
+- Recent Scans List (last 5 scans):
+    * Thumbnail image (or placeholder icon)
+    * Disease name (formatted, cleaned label)
+    * Scan date
+    * Confidence percentage badge (Healthy / Diseased color-coded)
+    * "View all" link to History screen
+- Pull-to-Refresh support
+- Hamburger menu button to open Sidebar Drawer
+
+----------------------------------------------------------------------
+3. DISEASE SCANNER
+----------------------------------------------------------------------
+- Target Farm Plot Selector (before scan):
+    * Dropdown to select an existing farm plot
+    * Calculated dosage tailored to plot area
+    * Quick "Add Plot" button linking to Farm Plots screen
+    * Falls back to "General Scan (1 Acre standard)" if no plot selected
+- Image Upload:
+    * Camera capture (with permission request)
+    * Gallery picker (with permission request)
+    * Image preview with "Change" button overlay
+    * Reset button to clear image
+- AI-powered Disease Analysis:
+    * "Analyze with AI" button (loading spinner while processing)
+    * Sends image to backend /api/predict endpoint
+    * Dual upload method: Blob fetch + XHR fallback for Android compatibility
+- Scan Results Card:
+    * Scanned leaf thumbnail
+    * Primary disease name (formatted, readable)
+    * Confidence percentage
+    * Severity badge (✅ Healthy / ⚠️ MODERATE/SEVERE — color-coded)
+    * Top-3 Predictions with percentage bars
+- Audio TTS Treatment Plan:
+    * "Listen to Treatment Plan" bar (only for diseased results)
+    * Play / Stop audio button
+    * Reads advisory aloud in selected language
+    * Uses /api/tts backend endpoint (WAV audio, base64 streamed)
+- Personalized Farm Prescription Card:
+    * Shows if inventory has matching in-stock remedy
+    * "🟢 In-Stock Medicine Match • Money Saved" badge
+    * OR "🛒 Local Market Purchase Needed" badge
+    * Matched inventory items shown as chips
+    * Prescribed treatment instructions box
+    * Translated text shown if language ≠ English
+    * Plot tag: "Prescribed For: <Plot Name> (<Area> <Unit> - <Crop>)"
+    * Footer link to manage Inventory
+- Detailed Advisory Cards (separate cards):
+    * Cause & Symptoms card (bullet list)
+    * Organic Treatment card (🌿 bullet list)
+    * Chemical Treatment card (💊 bullet list)
+    * Prevention card (🛡️ bullet list)
+    * Expected Recovery / When to Reapply card
+- Multi-Language Advisory Translation:
+    * Language selector (English, Hindi, Odia, Bengali, Telugu, etc.)
+    * Auto-translates advisory on language change
+    * Uses /api/translate backend endpoint
+- Language Selector Component (available on Scanner screen)
+- "New Scan" button to reset and scan again
+
+----------------------------------------------------------------------
+4. SCAN HISTORY
+----------------------------------------------------------------------
+- Full list of all past scans
+- Each item shows:
+    * Leaf image thumbnail (or icon placeholder)
+    * Disease name (formatted)
+    * Scan date & time
+    * Confidence % badge (color-coded healthy/diseased)
+    * Expand/Collapse chevron toggle
+- Expanded view shows:
+    * Full Advisory & Details text block
+    * "Delete Record" button (with confirmation alert)
+- Pull-to-Refresh support
+- Empty state: illustration + "Scan a Leaf Now" CTA button
+- "New Scan" shortcut button in header
+
+----------------------------------------------------------------------
+5. FARM PLOTS MANAGER
+----------------------------------------------------------------------
+- Summary Stats Bar:
+    * Registered Plots count
+    * Total Land Area (sum of all plot areas)
+    * Crop Varieties count
+- Search bar: filter plots by name, crop, or notes
+- Crop Filter Pills (horizontal scroll): All, Tomato, Potato, Rice, Wheat, Corn, Chili
+- Plot Cards showing:
+    * Crop emoji icon + Plot Name + Crop type
+    * Area badge (e.g. "2.5 Acres")
+    * Soil Type chip
+    * Sowing Date chip
+    * Field Notes (2 lines preview)
+    * "Scan Leaf" shortcut button
+    * Edit (pencil) and Delete (trash) icon buttons
+- Add / Edit Plot Modal (slide-up):
+    * Plot Name (text input)
+    * Crop Selector (horizontal scroll chips with emoji icons):
+        Tomato, Potato, Rice, Wheat, Corn, Cotton, Chili,
+        Sugarcane, Onion, Apple, Grape, Other
+    * Area Size (numeric input)
+    * Unit selector: Acres / Hectares / Bigha / Guntha
+    * Sowing / Planting Date (YYYY-MM-DD input)
+    * Soil Type selector (horizontal scroll chips):
+        Loamy, Alluvial, Black Cotton, Red & Yellow, Sandy, Clayey, Laterite
+    * Field Notes / Irrigation Details (multiline textarea)
+    * Cancel and Save/Update buttons
+- Delete with confirmation Alert
+- Data synced to Supabase (with backend API fallback)
+- Pull-to-Refresh support
+- Empty state: "Create First Plot" CTA button
+
+----------------------------------------------------------------------
+6. SHED INVENTORY MANAGER
+----------------------------------------------------------------------
+- Summary Stats Bar:
+    * Total Items In Stock
+    * Low Stock Alerts count (≤ 200 units flagged in amber)
+    * Categories count
+- Search bar: filter by product name, active ingredient, category, notes
+- Category Filter Pills (horizontal scroll):
+    All, Fungicide, Insecticide, Fertilizer, Bio-Control / Organic
+- Inventory Item Cards showing:
+    * Category badge (color-coded icon + label):
+        - Fungicide (purple)
+        - Insecticide (amber)
+        - Fertilizer (green)
+        - Herbicide (red)
+        - Bio-Control / Organic (cyan)
+        - Equipment / Other (slate)
+    * Product / Medicine Name
+    * Active Ingredient (chemical composition)
+    * Quantity + Unit (g, kg, ml, L, packets, bottles)
+    * Low Stock Warning chip (⚠️ amber) when ≤ 200 units
+    * Expiry Date chip
+    * Usage Instructions / Notes (2 lines preview)
+    * Quick Quantity Adjustment (+50 / -50 with live Supabase update)
+    * Edit and Delete icon buttons
+- Add / Edit Inventory Item Modal (slide-up):
+    * Product / Medicine Name
+    * Category selector (horizontal chips with icons + colors)
+    * Quantity In Stock (numeric input)
+    * Unit selector (horizontal pills): g, kg, ml, L, packets, bottles
+    * Active Ingredient (text input)
+    * Expiry Date (YYYY-MM-DD input)
+    * Usage Instructions / Notes (multiline textarea)
+    * Cancel and Save/Update buttons
+- Delete with confirmation Alert
+- Data synced to Supabase (with backend API fallback)
+- Pull-to-Refresh support
+- Empty state: "Add First Item" CTA button
+
+----------------------------------------------------------------------
+7. AI AGRI CHATBOT
+----------------------------------------------------------------------
+- Full-screen chat interface (slides up from bottom)
+- AI-powered agricultural advisory (Gemini/AI backend)
+- Multi-language support (11 Indian languages + English):
+    English, Hindi, Odia, Bengali, Tamil, Telugu, Marathi,
+    Gujarati, Kannada, Malayalam, Punjabi
+- Quick Suggestion Chips (empty state):
+    * Corn Rust treatment
+    * Potato Blight diagnosis
+    * Tomato care schedule
+    * Pest defense naturally
+- Formatted AI message rendering (FormattedMessage component)
+- Pinned chats feature (persisted locally)
+- Chat title auto-generation
+- Floating Chat Bubble:
+    * Visible on Dashboard/Scanner/History (bottom-right corner)
+    * Tapping opens full Chatbot screen
+- Integrated Voice Input (Dynamic Chunked STT via Groq Whisper):
+    * Tap mic icon in input capsule to start recording
+    * Google Keyboard-style 4-color animated listening wave bar
+    * Dynamic Voice Activity Detection (VAD) with adaptive noise floor tracking (calibrates to ambient room noise + dynamic speech threshold)
+    * Pause-based chunking: when user pauses for 1.5s, chunk is cut and immediately dispatched to Groq Whisper in background
+    * Resilient chunk upload with automatic retry and file-flush stabilization to prevent dropouts
+    * Non-stop continuous listening: recorder instantly begins Chunk N+1 so no words or speech are missed
+    * Chronological order stitching: chunks are indexed (chunk_0, chunk_1, chunk_2) and dynamically typed into input box in exact spoken order
+    * Supports multiple Indian languages (including authentic native Odia script conversion)
+    * Text auto-populates input box in real time; user can edit or tap send / enter
+
+----------------------------------------------------------------------
+8. FREE VOICE READER
+----------------------------------------------------------------------
+- Device-native TTS (expo-speech) — Zero API cost / Rs.0 Sarvam credits
+- Language selection (5 supported):
+    Hindi, Odia, English, Bengali, Telugu
+- Custom text input (multiline) for any advisory or farming info
+- Character count display
+- Audio Controls:
+    * Play Free Audio button (green)
+    * Pause Audio button (amber)
+    * Resume Audio button
+    * Stop button (red)
+    * Real-time status indicator (playing / paused / ready)
+- Speech Rate selector: 0.8x (Slow), 1.0x (Normal), 1.25x (Fast)
+- Quick Test Sample Cards per language (pre-loaded farming tips)
+- Device TTS Voices Inspector (collapsible accordion):
+    * Shows all detected device voices
+    * Guidance to install Indian language packs if missing
+- Info banner explaining zero-cost approach
+
+----------------------------------------------------------------------
+9. SIDEBAR DRAWER (GLOBAL NAVIGATION)
+----------------------------------------------------------------------
+- Accessible via hamburger menu on all main screens
+- Slides in from left with overlay background
+- App branding (AgroIntel logo + tagline)
+- User profile section (name + email)
+- Navigation links:
+    * Dashboard
+    * Disease Scanner
+    * Scan History
+    * Farm Plots
+    * Shed Inventory
+    * Agri Chat
+    * Voice Reader
+- Sign Out button at bottom
+
+----------------------------------------------------------------------
+10. GENERAL / APP-WIDE FEATURES
+----------------------------------------------------------------------
+- Dark theme throughout (deep green/dark backgrounds)
+- Bottom Tab Navigation (Dashboard, Scanner, History)
+- Stack Navigation for: FarmPlots, Inventory, VoiceReader, Chat
+- Supabase integration (auth + real-time DB)
+- Backend API integration (FastAPI/Python) with fallback strategies
+- Pull-to-Refresh on all list screens
+- Safe Area handling (iOS notch + Android status bar)
+- Loading splash screen with animated logo on app start
+- Keyboard-aware form modals (avoids keyboard overlap)
+- Empty state illustrations + CTA buttons on all screens
+- Error alerts with descriptive messages
+- Confirmation dialogs before destructive actions (delete)
+- API_BASE_URL config (easily switch between dev/prod backend)
+
+=====================================================================
+         SCREENS SUMMARY
+=====================================================================
+  Screen File                | Screen Name
+  ---------------------------|---------------------------
+  LandingScreen.js           | (Onboarding / Landing)
+  LoginScreen.js             | Login
+  SignupScreen.js            | Sign Up
+  DashboardScreen.js         | Dashboard (Home)
+  ScannerScreen.js           | Disease Scanner
+  HistoryScreen.js           | Scan History
+  FarmPlotsScreen.js         | Farm Plots Manager
+  InventoryScreen.js         | Shed Inventory Manager
+  ChatScreen.js              | AI Agri Chatbot (wrapper)
+  Chatbot/index.js           | Full Chatbot UI
+  VoiceReaderScreen.js       | Free Voice Reader
+  VoiceToTextScreen.js       | Voice to Text (STT with Groq Whisper)
+
+=====================================================================
+         COMPONENTS
+=====================================================================
+  FloatingChatBubble.js      | Floating AI chat shortcut button
+  FormattedMessage.js        | Rich text rendering for AI messages
+  LanguageSelector.js        | Language picker dropdown/pill
+  SidebarDrawer.js           | Global hamburger sidebar navigation
+
+=====================================================================
+         TECH STACK
+=====================================================================
+  Framework    : React Native (Expo)
+  Navigation   : React Navigation (Stack + Bottom Tabs)
+  Backend DB   : Supabase (PostgreSQL + Auth)
+  Backend API  : FastAPI (Python) — disease prediction, TTS, STT, translate
+  AI/ML        : Plant disease classification model (38 classes)
+  STT Engine   : Groq Whisper Large v3 (Turbo) — Multilingual STT (0 cost)
+  TTS          : expo-audio (cloud TTS) + expo-speech (free device TTS)
+  Audio Record : expo-audio (recording presets)
+  Image Pick   : expo-image-picker (camera + gallery)
+  Icons        : @expo/vector-icons (Ionicons)
+
+=====================================================================

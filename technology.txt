@@ -1,0 +1,76 @@
+================================================================================
+                           AGROINTEL - TECHNOLOGY STACK
+================================================================================
+
+1. FRONTEND (WEB APPLICATION)
+--------------------------------------------------------------------------------
+* Core Framework:       React 19 (Single Page Application - SPA)
+* Build Tool & Bundler: Vite 8
+* Styling & Design:     Tailwind CSS v4 (Modern utility-first styling with dark/light mode)
+* Routing:              React Router DOM v7 (Client-side nested routing & guards)
+* Icons & UI Assets:    Lucide React
+* Image Uploading:      React Dropzone (Drag-and-drop leaf image scanner)
+* Toasts & Alerts:      React Hot Toast
+* Web APIs:             Web Speech API (Native browser speech synthesis for audio reader)
+
+
+2. BACKEND (REST API SERVER)
+--------------------------------------------------------------------------------
+* Language & Runtime:   Python 3.11
+* Web Framework:        FastAPI (High-performance, async Python web framework)
+* ASGI Server:          Uvicorn (Standard with uvloop and httptools)
+* Data Validation:      Pydantic v2 (Type validation & request/response schemas)
+* Multipart Uploads:    python-multipart (Handling multipart/form-data image uploads)
+* Asynchronous HTTP:    HTTPX (Async client for external LLM & Speech API calls)
+* Environment Config:   python-dotenv
+
+
+3. MOBILE APPLICATION (CROSS-PLATFORM: ANDROID & IOS)
+--------------------------------------------------------------------------------
+* Core Framework:       React Native 0.86
+* Application Platform: Expo SDK 57
+* Navigation:           React Navigation v7 (Native Stack & Bottom Tabs)
+* Device APIs & Media:
+    - Camera & Gallery:  Expo Image Picker
+    - Audio & Voice:     Expo Audio & Expo Speech (Text-to-Speech playback)
+    - Secure Storage:    Expo SecureStore (Hardware-backed encrypted token storage)
+    - Status Bar:        Expo Status Bar
+* Icons:                @expo/vector-icons (Feather, MaterialIcons, Ionicons)
+
+
+4. DATABASE, STORAGE & DATA ACCESS LAYER (ORM / CLIENT)
+--------------------------------------------------------------------------------
+* Database Engine:      PostgreSQL (Cloud-hosted relational DB on Supabase)
+* Data Access / ORM:    PostgREST / Supabase Client SDK
+    - Python Backend:   supabase-py (Direct REST & RPC data manipulation)
+    - Web Frontend:     @supabase/supabase-js
+    - Mobile App:       @supabase/supabase-js
+* Security Architecture:PostgreSQL Row Level Security (RLS) policies based on auth.uid()
+* Object File Storage:  Supabase Storage (S3-compatible bucket: 'plant-images')
+* Database Schema:
+    - farm_plots        (Plot boundaries, crop type, acreage, soil, sowing/harvest dates)
+    - detections        (Scan history, confidence scores, advisory JSON, treatment & cure status)
+    - inventory_items   (Farmer shed stock: fungicides, fertilizers, insecticides, quantities)
+    - user_profiles     (Farmer metadata, language preferences, contact info)
+
+
+5. ARTIFICIAL INTELLIGENCE, MACHINE LEARNING & ADVISORY
+--------------------------------------------------------------------------------
+* Deep Learning Engine: TensorFlow 2.19 & Keras 3.13
+* Model Architecture:   Deep Convolutional Neural Network (CNN / Transfer Learning)
+                        (Exported format: robust_crop_model.keras)
+* Image Processing:     Pillow (PIL) & NumPy (Image normalization, resizing, tensor conversion)
+* Target Plant Classes: 14 multi-crop disease & healthy classes (Rice, Tomato, Potato, Corn)
+* Decision & Staging:   Confidence-weighted Clinical Staging Layer (Mild, Moderate, Severe)
+* Generative Advisory:  Groq Cloud API (High-speed Llama-3 inference for personalized remedies)
+* Indic Voice Engine:   Sarvam AI API (Indian language Speech-to-Text & Text-to-Speech)
+
+
+6. AUTHENTICATION & SECURITY
+--------------------------------------------------------------------------------
+* Auth Provider:        Supabase Auth (JWT - JSON Web Tokens)
+* Encryption:           PBKDF2/Argon2 password hashing on Supabase Auth
+* Session Management:   Hardware-backed SecureStore (Mobile) / Encrypted LocalStorage (Web)
+* Cross-Origin Policy:  FastAPI CORSMiddleware (Configured for web & mobile clients)
+
+================================================================================

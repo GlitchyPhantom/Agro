@@ -1,0 +1,17 @@
+[
+    "corn_blight",
+    "corn_common_rust",
+    "corn_healthy",
+    "non_plant_background",
+    "potato_early_blight",
+    "potato_healthy",
+    "potato_late_blight",
+    "rice_bacterial_blight",
+    "rice_brown_spot",
+    "rice_healthy",
+    "rice_leaf_blast",
+    "rice_tungro",
+    "tomato_early_blight",
+    "tomato_healthy",
+    "tomato_late_blight"
+]

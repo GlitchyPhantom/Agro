@@ -1,0 +1,744 @@
+@import "tailwindcss";
+
+/* Ensure Tailwind v4 strictly checks for the .dark class on html, NOT the OS media query */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design System ─────────────────────────────────────────────────────── */
+
+@theme {
+  --color-agro-50: #f0fdf4;
+  --color-agro-100: #dcfce7;
+  --color-agro-200: #bbf7d0;
+  --color-agro-300: #86efac;
+  --color-agro-400: #4ade80;
+  --color-agro-500: #22c55e;
+  --color-agro-600: #16a34a;
+  --color-agro-700: #15803d;
+  --color-agro-800: #166534;
+  --color-agro-900: #14532d;
+
+  --color-earth-50: #fefce8;
+  --color-earth-100: #fef9c3;
+  --color-earth-200: #fef08a;
+  --color-earth-400: #facc15;
+  --color-earth-600: #ca8a04;
+  --color-earth-800: #854d0e;
+
+  --color-surface-dark: #0a0f0d;
+  --color-surface-card: #111916;
+  --color-surface-elevated: #1a2420;
+  --color-surface-border: #2a3a34;
+
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ── CSS Theme Variables ──────────────────────────────────────────────── */
+
+:root,
+.dark {
+  --app-bg: #0a0f0d;
+  --app-surface: #111916;
+  --app-surface-elevated: #1a2420;
+  --app-surface-sidebar: #080c0a;
+  --app-border: #2a3a34;
+  --app-border-subtle: #1a2620;
+  --app-text-heading: #ffffff;
+  --app-text-body: #e2e8f0;
+  --app-text-muted: #94a3b8;
+  --app-glass-bg: rgba(17, 25, 22, 0.75);
+  --app-glass-border: rgba(42, 58, 52, 0.5);
+  --app-input-bg: #111916;
+  --app-input-border: #2a3a34;
+  --app-input-text: #e2e8f0;
+  --app-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.light,
+[data-theme="light"] {
+  --app-bg: #f6f9f7;
+  --app-surface: #ffffff;
+  --app-surface-elevated: #f0f5f2;
+  --app-surface-sidebar: #ffffff;
+  --app-border: #e2e8e5;
+  --app-border-subtle: #edf2ef;
+  --app-text-heading: #0f241a;
+  --app-text-body: #334155;
+  --app-text-muted: #64748b;
+  --app-glass-bg: #ffffff;
+  --app-glass-border: #e2e8e5;
+  --app-input-bg: #ffffff;
+  --app-input-border: #d1dcd6;
+  --app-input-text: #0f241a;
+  --app-shadow: 0 4px 20px -2px rgba(15, 36, 26, 0.06), 0 2px 6px -1px rgba(15, 36, 26, 0.03);
+}
+
+/* ── Base ────────────────────────────────────────────────────────────── */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--app-bg);
+  color: var(--app-text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.container-center {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.container-center-narrow {
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ── Light Mode Core Overrides ────────────────────────────────────────── */
+
+.light body {
+  background-color: #f6f9f7 !important;
+  color: #334155 !important;
+}
+
+/* Base canvas background overrides */
+.light [class*="bg-[#0a0f0d]"],
+.light .bg-\[\#0a0f0d\],
+.light [class*="bg-[#070b09]"],
+.light .bg-\[\#070b09\],
+.light [class*="bg-[#080d0a]"],
+.light .bg-\[\#080d0a\],
+.light [class*="bg-[#090d0b]"],
+.light .bg-\[\#090d0b\],
+.light [class*="bg-[#070e09]"],
+.light .bg-\[\#070e09\] {
+  background-color: #f6f9f7 !important;
+}
+
+/* Surfaces and Cards (including Chat suggestions and panels) */
+.light [class*="bg-[#080c0a]"],
+.light .bg-\[\#080c0a\],
+.light [class*="bg-[#111916]"],
+.light .bg-\[\#111916\],
+.light [class*="bg-[#0e1612]"],
+.light .bg-\[\#0e1612\],
+.light [class*="bg-[#0f1712]"],
+.light .bg-\[\#0f1712\],
+.light [class*="bg-[#121c16]"],
+.light .bg-\[\#121c16\],
+.light [class*="bg-[#141e19]"],
+.light .bg-\[\#141e19\],
+.light [class*="bg-[#0c1610]"],
+.light .bg-\[\#0c1610\],
+.light [class*="bg-[#0d1410]"],
+.light .bg-\[\#0d1410\] {
+  background-color: #ffffff !important;
+}
+
+/* Subtle Secondary Panels / Nested Bars */
+.light [class*="bg-[#0f1713]"],
+.light .bg-\[\#0f1713\],
+.light [class*="bg-[#0e1713]"],
+.light .bg-\[\#0e1713\],
+.light [class*="bg-[#0e1912]"],
+.light .bg-\[\#0e1912\],
+.light [class*="bg-[#0e1b12]"],
+.light .bg-\[\#0e1b12\],
+.light [class*="bg-[#0b140e]"],
+.light .bg-\[\#0b140e\],
+.light [class*="bg-[#14211a]"],
+.light .bg-\[\#14211a\],
+.light [class*="bg-[#142319]"],
+.light .bg-\[\#142319\],
+.light [class*="bg-[#14231a]"],
+.light .bg-\[\#14231a\],
+.light [class*="bg-[#1a2420]"],
+.light .bg-\[\#1a2420\],
+.light [class*="bg-[#122218]"],
+.light .bg-\[\#122218\],
+.light [class*="bg-[#16271c]"],
+.light .bg-\[\#16271c\],
+.light [class*="bg-[#17241d]"],
+.light .bg-\[\#17241d\] {
+  background-color: #f0f5f2 !important;
+}
+
+/* Chat Feature Cards in Light Mode */
+.chat-feature-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8e5;
+  box-shadow: 0 4px 16px -2px rgba(15, 36, 26, 0.05);
+}
+.chat-feature-card:hover {
+  border-color: #15803d;
+  background-color: #f0fdf4;
+  box-shadow: 0 8px 24px -4px rgba(21, 128, 61, 0.12);
+}
+
+.light .chat-feature-card {
+  background-color: #ffffff !important;
+  border: 1.5px solid #e2e8e5 !important;
+}
+.light .chat-feature-card:hover {
+  border-color: #15803d !important;
+  background-color: #f0fdf4 !important;
+}
+.light .chat-feature-card span {
+  color: #0f241a !important;
+}
+.light .chat-feature-card p {
+  color: #475569 !important;
+}
+
+.dark .chat-feature-card {
+  background-color: #0d1410;
+  border: 1px solid #1a2620;
+}
+.dark .chat-feature-card:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+  background-color: #121c17;
+}
+
+/* Chat Input Box in Light Mode */
+.light .chat-input-box {
+  background-color: #ffffff !important;
+  border: 1.5px solid #e2e8e5 !important;
+}
+
+/* Hover overrides for chat cards and lists */
+.light [class*="hover:bg-[#121c17]"]:hover,
+.light [class*="bg-[#121c17]"] {
+  background-color: #f0fdf4 !important;
+}
+
+.light [class*="hover:bg-[#15231c]"]:hover,
+.light [class*="bg-[#15231c]"] {
+  background-color: #dcfce7 !important;
+}
+
+/* User chat bubble in light mode */
+.light [class*="bg-[#1c241e]"],
+.light .bg-\[\#1c241e\] {
+  background-color: #dcfce7 !important;
+  border: 1.5px solid #86efac !important;
+  color: #0f241a !important;
+}
+
+.light [class*="bg-[#1c241e]"] *,
+.light .bg-\[\#1c241e\] * {
+  color: #0f241a !important;
+}
+
+/* All dark borders converted to clean sage gray in light mode */
+.light [class*="border-[#2a3a34]"],
+.light [class*="border-[#1a2620]"],
+.light [class*="border-[#23352c]"],
+.light [class*="border-[#233529]"],
+.light [class*="border-[#1e3025]"],
+.light [class*="border-[#1e3127]"],
+.light [class*="border-[#1f2d26]"],
+.light [class*="border-[#17281e]"],
+.light [class*="border-[#1b2b22]"],
+.light [class*="border-[#1b2c20]"],
+.light [class*="border-[#16271c]"],
+.light [class*="border-[#17241d]"],
+.light [class*="border-[#28382d]"] {
+  border-color: #e2e8e5 !important;
+}
+
+/* Tables divide line */
+.light .divide-\[\#17281e\] > * + * {
+  border-color: #e2e8e5 !important;
+}
+
+/* ── Crisp Dark Green Contrast Overrides (eliminates blurry light greens) ── */
+
+.light .text-green-400,
+.light .text-green-500,
+.light .text-emerald-400,
+.light .text-emerald-500,
+.light .text-teal-400,
+.light .text-teal-500,
+.light .text-agro-400,
+.light .text-agro-500 {
+  color: #15803d !important; /* Rich deep forest green - 7.5:1 AAA contrast on white */
+}
+
+.light .text-green-300,
+.light .text-emerald-300 {
+  color: #166534 !important; /* Bold forest green for tags */
+  font-weight: 700 !important;
+}
+
+/* Typography contrast in light mode */
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5,
+.light h6 {
+  color: #0f241a !important;
+}
+
+.light .text-white {
+  color: #0f241a !important;
+}
+
+.light .text-slate-100 {
+  color: #0f241a !important;
+}
+
+.light .text-gray-100,
+.light .text-gray-200 {
+  color: #0f241a !important;
+}
+
+.light .text-gray-300,
+.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.light .text-gray-400,
+.light .text-gray-500,
+.light .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Gradient Text with High Saturation in light mode */
+.light .gradient-text {
+  background: linear-gradient(135deg, #15803d, #16a34a, #047857) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Preserve bright/white text on explicitly filled buttons and solid badges */
+.light .btn-primary,
+.light .btn-primary *,
+.light .chat-user,
+.light .chat-user *,
+.light .keep-white,
+.light .keep-white *,
+.light .bg-\[\#15803d\],
+.light .bg-\[\#15803d\] *,
+.light .bg-\[\#166534\],
+.light .bg-\[\#166534\] *,
+.light .bg-\[\#0f766e\],
+.light .bg-\[\#0f766e\] *,
+.light .bg-\[\#1d4ed8\],
+.light .bg-\[\#1d4ed8\] *,
+.light .bg-\[\#c2410c\],
+.light .bg-\[\#c2410c\] *,
+.light .bg-\[\#b91c1c\],
+.light .bg-\[\#b91c1c\] * {
+  color: #ffffff !important;
+}
+
+/* Sidebar styling in light mode */
+.light aside {
+  background-color: #ffffff !important;
+  border-color: #e2e8e5 !important;
+  box-shadow: 2px 0 16px rgba(15, 36, 26, 0.05);
+}
+
+.light aside nav a {
+  color: #475569 !important;
+}
+
+.light aside nav a:hover {
+  background-color: #f0fdf4 !important;
+  color: #15803d !important;
+}
+
+.light aside nav a.bg-white\/10 {
+  background-color: #dcfce7 !important;
+  color: #14532d !important;
+  font-weight: 700;
+}
+
+.light aside nav a.bg-white\/10 svg {
+  color: #15803d !important;
+}
+
+.light aside .bg-\[\#0f1713\] {
+  background-color: #f8faf9 !important;
+  border-color: #e2e8e5 !important;
+}
+
+/* Inputs, Textareas, Selects in light mode */
+.light input:not([type="checkbox"]):not([type="radio"]),
+.light textarea,
+.light select {
+  background-color: #ffffff !important;
+  border-color: #d1dcd6 !important;
+  color: #0f241a !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Hero background in light mode */
+.light .hero-gradient {
+  background: radial-gradient(ellipse at 30% 20%, rgba(34, 197, 94, 0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(250, 204, 21, 0.07) 0%, transparent 60%),
+              #f6f9f7 !important;
+}
+
+/* Markdown inline code */
+.light code.bg-\[\#2a1a1e\] {
+  background-color: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #be123c !important;
+}
+
+/* Shadows in light mode */
+.light .shadow-black,
+.light [class*="shadow-black"] {
+  box-shadow: 0 10px 25px -3px rgba(15, 36, 26, 0.08), 0 4px 6px -2px rgba(15, 36, 26, 0.04) !important;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.4); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-slide-up { animation: slide-up 0.6s ease-out forwards; }
+.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(34, 197, 94, 0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #16a34a, #22c55e, #15803d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #d97706, #f59e0b, #16a34a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-gradient {
+  background: radial-gradient(ellipse at 30% 20%, rgba(34, 197, 94, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(250, 204, 21, 0.08) 0%, transparent 50%),
+              var(--color-surface-dark);
+}
+
+/* ── Glass Card ──────────────────────────────────────────────────────── */
+
+.glass-card {
+  background: var(--app-glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--app-glass-border);
+  border-radius: 16px;
+  box-shadow: var(--app-shadow);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(34, 197, 94, 0.35);
+  box-shadow: 0 10px 32px rgba(34, 197, 94, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Button Styles ───────────────────────────────────────────────────── */
+
+.btn-primary {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white !important;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #15803d, #16a34a);
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #16a34a;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: #22c55e;
+}
+
+.dark .btn-secondary {
+  color: #86efac;
+}
+
+/* ── Form Styles ─────────────────────────────────────────────────────── */
+
+.input-field {
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+  background-color: var(--app-input-bg);
+  border: 1px solid var(--app-input-border);
+  border-radius: 12px;
+  color: var(--app-input-text);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: var(--font-body);
+}
+
+.input-field:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.input-field::placeholder {
+  color: var(--app-text-muted);
+}
+
+/* ── Severity Badges ─────────────────────────────────────────────────── */
+
+.severity-mild {
+  background: rgba(250, 204, 21, 0.15);
+  color: #ca8a04;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+.dark .severity-mild {
+  color: #facc15;
+}
+
+.severity-moderate {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.dark .severity-moderate {
+  color: #f59e0b;
+}
+
+.severity-severe {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.dark .severity-severe {
+  color: #ef4444;
+}
+
+.severity-none {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.dark .severity-none {
+  color: #22c55e;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--app-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 197, 94, 0.4);
+}
+
+/* ── Upload Zone ─────────────────────────────────────────────────────── */
+
+.upload-zone {
+  border: 2px dashed rgba(21, 128, 61, 0.5);
+  border-radius: 20px;
+  padding: 48px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: var(--app-glass-bg);
+}
+
+.upload-zone:hover,
+.upload-zone.active {
+  border-color: #15803d;
+  background: rgba(21, 128, 61, 0.05);
+  box-shadow: 0 0 30px rgba(21, 128, 61, 0.12);
+}
+
+/* ── Chat Bubbles ────────────────────────────────────────────────────── */
+
+.chat-user {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white !important;
+  border-radius: 20px 20px 4px 20px;
+  padding: 12px 18px;
+  max-width: 75%;
+  margin-left: auto;
+}
+
+.chat-ai {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-body);
+  border-radius: 20px 20px 20px 4px;
+  padding: 12px 18px;
+  max-width: 75%;
+  box-shadow: var(--app-shadow);
+}
+
+/* ── Loading Dots ────────────────────────────────────────────────────── */
+
+.loading-dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: dot-bounce 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Toast Styling ───────────────────────────────────────────────────── */
+
+.agro-toast {
+  border-radius: 12px !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+}
+
+.light .agro-toast {
+  background: #ffffff !important;
+  color: #0f241a !important;
+  border: 1px solid #e2e8e5 !important;
+  box-shadow: 0 10px 30px rgba(15, 36, 26, 0.08) !important;
+}
+
+.dark .agro-toast {
+  background: #111916 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #2a3a34 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ── Google Translate Banner Suppression ──────────────────────────────── */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+#goog-gt-tt {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+#google_translate_element,
+.skiptranslate:not(.notranslate) {
+  display: none !important;
+}
+
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
